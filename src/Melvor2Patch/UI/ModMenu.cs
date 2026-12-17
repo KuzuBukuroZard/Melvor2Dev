@@ -105,7 +105,7 @@ internal static class ModMenu
             MaxValue = TimeMachine.MaxHours,
             Step = 0.5,
             Value = FeatureSettings.TimeSkipHours,
-            Suffix = "h",
+            Format = "%s h",
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             TooltipText = $"Hours to skip ({TimeMachine.MinHours:0.#} - {TimeMachine.MaxHours:0} h).",
         };
