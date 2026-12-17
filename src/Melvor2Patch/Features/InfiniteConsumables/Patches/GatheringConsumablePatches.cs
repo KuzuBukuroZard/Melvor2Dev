@@ -34,15 +34,16 @@ internal static class GatheringConsumablePatches
     }
 
     /// <summary>
-    /// 钓鱼鱼饵。原版在保留判定成功后仍会继续扣除鱼饵（缺少 return），保留判定实际不起作用，
-    /// 因此开启时直接跳过整次扣除。鱼饵加成按库存数量生效，不受影响。
+    /// 钓鱼鱼饵。原版保留判定成功后走自己的保留分支（发出 BaitPreserved 事件）并直接返回，
+    /// 因此和其他保留判定一样强制为 true。鱼饵加成按库存数量生效，不受影响。
     /// </summary>
     [HarmonyPatch]
     private static class FishingBait
     {
         private static MethodBase TargetMethod() => PatchTarget.Declared(typeof(FishingBaitComponent), "ConsumeSelectedBait");
 
-        private static bool Prefix() => !InfiniteConsumables.IsEnabled(ConsumableCategory.FishingBait);
+        private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, MethodBase original) =>
+            PreservationRollTranspiler.ForCategory(instructions, original, ConsumableCategory.FishingBait);
     }
 
     /// <summary>
