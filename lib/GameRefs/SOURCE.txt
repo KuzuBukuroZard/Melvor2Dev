@@ -1,4 +1,4 @@
 ﻿# 由 scripts/update-game-refs.ps1 生成，只含公开 API 签名，不含任何方法体代码。
-generated: 2026-12-17
-GamesByMalcs.Melvor2.dll  version=1.0.0.0  source-sha256=7008754A3B373267
-GodotSharp.dll  version=4.8.0.0  source-sha256=467869CB0AE98E5F
+generated: 2026-12-18
+GamesByMalcs.Melvor2.dll  version=1.0.0.0  source-sha256=98092B71B5483040
+GodotSharp.dll  version=4.8.0.0  source-sha256=B466E3E4DAB839BB
